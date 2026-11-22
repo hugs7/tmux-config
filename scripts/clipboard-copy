@@ -1,0 +1,8 @@
+#!/bin/sh
+# Copies stdin to the system clipboard.
+# WSL keeps xclip (via WSLg's X server). Native Wayland uses wl-copy, because
+# xclip there needs DISPLAY/XAUTHORITY, which tmux's server env lacks or has stale.
+if ! grep -qi microsoft /proc/version && command -v wl-copy >/dev/null; then
+  exec wl-copy
+fi
+exec xclip -sel clip -i
