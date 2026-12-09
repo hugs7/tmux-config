@@ -15,16 +15,21 @@ mkdir -p ~/.config/tmux
 ln -s ~/.config/tmux-config/tmux.conf ~/.config/tmux/tmux.conf
 ```
 
-Also install tpm
+Install TPM (Tmux Plugin Manager):
 
 ```shell
 git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
 ```
 
-Then resource configuration file
+Start a session with `tmux`. If tmux is already running, reload the configuration instead:
 
 ```shell
-tmux source ~/.config/tmux/tmux.conf
+tmux source-file ~/.config/tmux/tmux.conf
 ```
 
-And you're good to go!
+Inside tmux, press `Ctrl+b`, then `Shift+i` (capital `I`) to install the configured plugins, including `tmux-resurrect`. Cloning TPM alone does not install them.
+
+## Save and restore sessions
+
+- Save: press `Ctrl+b`, then `Ctrl+s`.
+- Restore the last save: press `Ctrl+b`, then `Ctrl+r`.
